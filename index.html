@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Lucknow Hotel | Luxury Stay</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background: #1a1a1a !important;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffaa00 !important;
+        }
+
+        .navbar-brand i {
+            color: #ffaa00;
+            margin-right: 8px;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            color: white;
+            margin-top: 76px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-warning-custom {
+            background-color: #ffaa00;
+            color: #1a1a1a;
+            font-weight: 600;
+            padding: 12px 35px;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .btn-warning-custom:hover {
+            background-color: #ffc107;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,170,0,0.4);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #ffaa00;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+
+        /* Room Cards */
+        .room-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .room-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255,170,0,0.3);
+        }
+
+        .room-img {
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .room-price {
+            color: #ffaa00;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .room-price small {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .btn-book {
+            background-color: #ffaa00;
+            color: #1a1a1a;
+            font-weight: 600;
+            border-radius: 25px;
+            padding: 8px 25px;
+            transition: 0.3s;
+            border: none;
+            width: 100%;
+        }
+
+        .btn-book:hover {
+            background-color: #ffc107;
+            transform: scale(1.05);
+        }
+
+        /* Features */
+        .feature-box {
+            text-align: center;
+            padding: 30px 20px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .feature-box:hover {
+            background: #ffaa00;
+            color: #1a1a1a;
+            transform: translateY(-5px);
+        }
+
+        .feature-box:hover i {
+            color: #1a1a1a;
+        }
+
+        .feature-box i {
+            font-size: 3rem;
+            color: #ffaa00;
+            margin-bottom: 20px;
+        }
+
+        .feature-box h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        /* Gallery */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            height: 280px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(255,170,0,0.9));
+            color: white;
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            bottom: 0;
+        }
+
+        /* Menu Section */
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .menu-item:hover {
+            box-shadow: 0 10px 25px rgba(255,170,0,0.2);
+            transform: translateX(5px);
+        }
+
+        .menu-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffaa00;
+        }
+
+        .menu-price {
+            color: #ffaa00;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            padding: 50px;
+            border-radius: 20px;
+            color: white;
+        }
+
+        .form-control, .form-select {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,170,0,0.3);
+            color: white;
+            padding: 12px;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(255,255,255,0.2);
+            border-color: #ffaa00;
+            box-shadow: 0 0 0 0.2rem rgba(255,170,0,0.25);
+            color: white;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .form-select option {
+            background: #333;
+            color: white;
+        }
+
+        /* Testimonials */
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .testimonial-card:before {
+            content: '"';
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            font-size: 80px;
+            color: #ffaa00;
+            opacity: 0.2;
+            font-family: serif;
+        }
+
+        .testimonial-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffaa00;
+        }
+
+        .rating {
+            color: #ffaa00;
+            font-size: 1.2rem;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            background: #ffaa00;
+            padding: 40px;
+            border-radius: 15px;
+            color: #1a1a1a;
+            height: 100%;
+        }
+
+        .contact-info i {
+            font-size: 2rem;
+            margin-right: 15px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: #1a1a1a;
+            color: #ffaa00;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            transition: 0.3s;
+            text-decoration: none;
+            font-size: 1.3rem;
+        }
+
+        .social-link:hover {
+            background: #ffaa00;
+            color: #1a1a1a;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer h5 {
+            color: #ffaa00;
+            margin-bottom: 20px;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer a:hover {
+            color: #ffaa00;
+            padding-left: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="bi bi-building"></i> Modern Lucknow
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link text-white" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="#rooms">Rooms</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="#dining">Dining</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="#gallery">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero-section">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Welcome to Modern Lucknow</h1>
+            <p class="lead">Experience luxury, comfort, and authentic Awadhi hospitality in the heart of the city</p>
+            <a href="#booking" class="btn btn-warning-custom me-3">Book Now</a>
+            <a href="#rooms" class="btn btn-outline-light btn-lg px-4">Explore Rooms</a>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-wifi"></i>
+                    <h4>Free WiFi</h4>
+                    <p>High-speed internet throughout the hotel</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-cup-hot"></i>
+                    <h4>Free Breakfast</h4>
+                    <p>Delicious morning buffet included</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-car-front"></i>
+                    <h4>Free Parking</h4>
+                    <p>Secure parking for all guests</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-box">
+                    <i class="bi bi-clock"></i>
+                    <h4>24/7 Service</h4>
+                    <p>Round-the-clock room service</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Rooms Section -->
+<section id="rooms" class="py-5 bg-light">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Luxury Rooms</h2>
+            <p>Choose from our carefully designed rooms for the perfect stay</p>
+        </div>
+        <div class="row">
+            <!-- Room 1 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card room-card">
+                    <img src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="room-img" alt="Deluxe Room">
+                    <div class="card-body">
+                        <h5 class="card-title">Deluxe Room</h5>
+                        <p class="card-text">Spacious room with king-size bed, city view, and modern amenities.</p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="room-price">₹3,999 <small>/ night</small></span>
+                            <span><i class="bi bi-star-fill text-warning"></i> 4.5</span>
+                        </div>
+                        <button class="btn-book">Book Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Room 2 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card room-card">
+                    <img src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="room-img" alt="Executive Suite">
+                    <div class="card-body">
+                        <h5 class="card-title">Executive Suite</h5>
+                        <p class="card-text">Luxurious suite with separate living area, premium amenities.</p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="room-price">₹6,499 <small>/ night</small></span>
+                            <span><i class="bi bi-star-fill text-warning"></i> 4.8</span>
+                        </div>
+                        <button class="btn-book">Book Now</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Room 3 -->
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card room-card">
+                    <img src="https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="room-img" alt="Family Room">
+                    <div class="card-body">
+                        <h5 class="card-title">Family Suite</h5>
+                        <p class="card-text">Perfect for families with connecting rooms and kids' area.</p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="room-price">₹5,499 <small>/ night</small></span>
+                            <span><i class="bi bi-star-fill text-warning"></i> 4.6</span>
+                        </div>
+                        <button class="btn-book">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Dining Section -->
+<section id="dining" class="py-5">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Restaurant & Menu</h2>
+            <p>Authentic Awadhi cuisine and international favorites</p>
+        </div>
+        
+        <div class="row mb-5">
+            <div class="col-lg-6">
+                <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="img-fluid rounded-3 shadow" alt="Restaurant" style="height: 350px; width: 100%; object-fit: cover;">
+            </div>
+            <div class="col-lg-6">
+                <h3 class="mb-4">Fine Dining Experience</h3>
+                <p class="lead">Savor the rich flavors of Lucknow at our multi-cuisine restaurant.</p>
+                <p>Our chefs specialize in traditional Awadhi dishes, kebabs, biryanis, and international cuisine. Enjoy your meal in an elegant setting with live music on weekends.</p>
+                <div class="row mt-4">
+                    <div class="col-6">
+                        <h5><i class="bi bi-clock text-warning me-2"></i> Breakfast</h5>
+                        <p>7:00 AM - 10:30 AM</p>
+                    </div>
+                    <div class="col-6">
+                        <h5><i class="bi bi-clock text-warning me-2"></i> Lunch</h5>
+                        <p>12:30 PM - 3:00 PM</p>
+                    </div>
+                    <div class="col-6">
+                        <h5><i class="bi bi-clock text-warning me-2"></i> Dinner</h5>
+                        <p>7:30 PM - 11:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Menu Items -->
+        <h3 class="text-center mb-4">Popular Dishes</h3>
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="menu-item d-flex align-items-center">
+                    <img src="https://images.pexels.com/photos/1624487/pexels-photo-1624487.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="menu-img me-3" alt="Biryani">
+                    <div class="flex-grow-1">
+                        <h5>Lucknowi Biryani <span class="menu-price float-end">₹450</span></h5>
+                        <p class="mb-0">Authentic Awadhi style biryani with tender meat</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item d-flex align-items-center">
+                    <img src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="menu-img me-3" alt="Kebab">
+                    <div class="flex-grow-1">
+                        <h5>Galouti Kebab <span class="menu-price float-end">₹350</span></h5>
+                        <p class="mb-0">Melt-in-mouth kebabs, a Lucknow specialty</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="menu-item d-flex align-items-center">
+                    <img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="menu-img me-3" alt="Nihari">
+                    <div class="flex-grow-1">
+                        <h5>Nihari <span class="menu-price float-end">₹400</span></h5>
+                        <p class="mb-0">Slow-cooked meat stew, perfect for breakfast</p>
+                    </div>
+                </div>
+                
+                <div class="menu-item d-flex align-items-center">
+                    <img src="https://images.pexels.com/photos/1410235/pexels-photo-1410235.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="menu-img me-3" alt="Kheer">
+                    <div class="flex-grow-1">
+                        <h5>Shahi Tukda <span class="menu-price float-end">₹250</span></h5>
+                        <p class="mb-0">Royal dessert with bread, milk, and dry fruits</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section id="gallery" class="py-5 bg-light">
+    <div class="container">
+        <div class="section-title">
+            <h2>Hotel Gallery</h2>
+            <p>Take a visual tour of our beautiful property</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Hotel Exterior">
+                    <div class="gallery-overlay">
+                        <h5>Hotel Exterior</h5>
+                        <p>Grand entrance</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Lobby">
+                    <div class="gallery-overlay">
+                        <h5>Luxury Lobby</h5>
+                        <p>Welcome area</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Room">
+                    <div class="gallery-overlay">
+                        <h5>Deluxe Room</h5>
+                        <p>Comfortable stay</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Restaurant">
+                    <div class="gallery-overlay">
+                        <h5>Fine Dining</h5>
+                        <p>Restaurant</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Pool">
+                    <div class="gallery-overlay">
+                        <h5>Swimming Pool</h5>
+                        <p>Relax and unwind</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="gallery-item">
+                    <img src="https://images.pexels.com/photos/2587054/pexels-photo-2587054.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Spa">
+                    <div class="gallery-overlay">
+                        <h5>Spa & Wellness</h5>
+                        <p>Rejuvenate yourself</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Booking Section -->
+<section id="booking" class="py-5">
+    <div class="container">
+        <div class="booking-form">
+            <h2 class="text-center mb-4">Book Your Stay</h2>
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">Check-in</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-md-3 mb-3">
+                    <label class="form-label">Check-out</label>
+                    <input type="date" class="form-control">
+                </div>
+                <div class="col-md-2 mb-3">
+                    <label class="form-label">Adults</label>
+                    <select class="form-select">
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                    </select>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <label class="form-label">Children</label>
+                    <select class="form-select">
+                        <option>0</option>
+                        <option>1</option>
+                        <option>2</option>
+                    </select>
+                </div>
+                <div class="col-md-2 mb-3 d-flex align-items-end">
+                    <button class="btn btn-warning-custom w-100">Check Availability</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="section-title">
+            <h2>Guest Reviews</h2>
+            <p>What our guests say about us</p>
+        </div>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="testimonial-card">
+                    <div class="rating mb-3">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="lead">"Excellent hotel with amazing food. The staff was very courteous and helpful."</p>
+                    <div class="d-flex align-items-center">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="testimonial-img me-3" alt="User">
+                        <div>
+                            <h5 class="mb-0">Rajesh Sharma</h5>
+                            <small>Business Traveler</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="testimonial-card">
+                    <div class="rating mb-3">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="lead">"Beautiful rooms, great location, and the biryani was just like home! Will visit again."</p>
+                    <div class="d-flex align-items-center">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="testimonial-img me-3" alt="User">
+                        <div>
+                            <h5 class="mb-0">Priya Singh</h5>
+                            <small>Family Vacation</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="testimonial-card">
+                    <div class="rating mb-3">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-half"></i>
+                    </div>
+                    <p class="lead">"Perfect stay! The pool and spa facilities were top-notch. Highly recommended."</p>
+                    <div class="d-flex align-items-center">
+                        <img src="https://randomuser.me/api/portraits/men/46.jpg" class="testimonial-img me-3" alt="User">
+                        <div>
+                            <h5 class="mb-0">Amit Verma</h5>
+                            <small>Couple Getaway</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-5">
+    <div class="container">
+        <div class="section-title">
+            <h2>Contact Us</h2>
+            <p>We're here to help you 24/7</p>
+        </div>
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="contact-info">
+                    <h3 class="mb-4">Get in Touch</h3>
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="bi bi-geo-alt-fill"></i>
+                        <div>
+                            <h5 class="mb-0">Address</h5>
+                            <p>123, Hazratganj, Lucknow - 226001</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="bi bi-telephone-fill"></i>
+                        <div>
+                            <h5 class="mb-0">Phone</h5>
+                            <p>+91 522 123 4567</p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="bi bi-envelope-fill"></i>
+                        <div>
+                            <h5 class="mb-0">Email</h5>
+                            <p>info@modernlucknow.com</p>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mt-5 mb-3">Follow Us</h4>
+                    <div>
+                        <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <form class="bg-light p-4 rounded-3">
+                    <div class="mb-3">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" class="form-control" placeholder="Enter your name">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-control" placeholder="Enter your email">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="5" placeholder="Write your message"></textarea>
+                    </div>
+                    <button class="btn btn-warning-custom w-100">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4">
+                <h5>Modern Lucknow</h5>
+                <p>Experience luxury and authentic Awadhi hospitality in the heart of Lucknow.</p>
+            </div>
+            <div class="col-lg-2 col-md-4 mb-4">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#rooms">Rooms</a></li>
+                    <li><a href="#dining">Dining</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-4 mb-4">
+                <h5>Services</h5>
+                <ul class="list-unstyled">
+                    <li>Free WiFi</li>
+                    <li>Free Breakfast</li>
+                    <li>Room Service</li>
+                    <li>Spa & Wellness</li>
+                </ul>
+            </div>
+            <div class="col-lg-3 col-md-4 mb-4">
+                <h5>Newsletter</h5>
+                <p>Subscribe for offers</p>
+                <div class="input-group">
+                    <input type="email" class="form-control" placeholder="Email">
+                    <button class="btn btn-warning-custom">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <hr class="bg-light">
+     
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Smooth Scroll -->
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) {
+                target.scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
